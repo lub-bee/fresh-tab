@@ -1,0 +1,419 @@
+/* Base layout for the New Tab page. UI is English by design. */
+
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Fullscreen background layer */
+.bg {
+  /* Ken Burns effect */
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Ken Burns base */
+  transform: scale(1.06);
+  will-change: transform;
+  animation: kenburns 60s ease-in-out infinite alternate;
+
+  opacity: 0;
+  transition: opacity 600ms ease;
+  /* Temporary static image for this step */
+  /* background-image: url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=2400&q=80"); */
+}
+
+.bg.is-visible {
+  opacity: 1;
+}
+
+/* Ensure the UI sits above the background */
+.hero {
+  position: relative;
+  z-index: 1;
+    width: 100%;
+  box-sizing: border-box;
+}
+
+/* Improve readability on busy images */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+}
+
+
+.app {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Top cartouche */
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 36px 0 36px;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 980px;
+}
+
+.hero-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.28em;
+  font-size: 14px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.hero-greeting .sun {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.hero-line {
+  display: inline-block;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.28);
+  flex: 1;
+  margin-left: 14px;
+}
+
+.hero-time-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.hero-time {
+  font-size: 120px;
+  line-height: 0.95;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.hero-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero-ampm {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.hero-tz {
+  font-size: 22px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.hero-subrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.hero-subline {
+  display: inline-block;
+  height: 1px;
+  width: 340px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.hero-location {
+  white-space: nowrap;
+}
+
+/* Right rail */
+.hero-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding-left: 20px;
+}
+
+.hero-rail {
+  border-left: 1px solid rgba(0, 0, 0, 0.28);
+  padding-left: 14px;
+}
+
+.hero-rail-grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 12px 18px;
+  align-items: center;
+}
+
+.hero-rail-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.26em;
+  font-size: 12px;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.hero-rail-value {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 22px;
+  font-weight: 650;
+  opacity: 0.9;
+  line-height: 1.2;
+}
+
+
+
+.hero-weekday {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.34em;
+  font-size: 24px;
+  font-weight: 650;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* Ken Burns presets */
+@keyframes kb-ne {
+  from { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }
+  to   { transform: scale(1.12) translate3d( 1.6%,-1.2%, 0); }
+}
+
+@keyframes kb-nw {
+  from { transform: scale(1.06) translate3d( 1.6%, 1.2%, 0); }
+  to   { transform: scale(1.12) translate3d(-1.6%,-1.2%, 0); }
+}
+
+@keyframes kb-se {
+  from { transform: scale(1.06) translate3d(-1.6%,-1.2%, 0); }
+  to   { transform: scale(1.12) translate3d( 1.6%, 1.2%, 0); }
+}
+
+@keyframes kb-sw {
+  from { transform: scale(1.06) translate3d( 1.6%,-1.2%, 0); }
+  to   { transform: scale(1.12) translate3d(-1.6%, 1.2%, 0); }
+}
+
+@keyframes kb-zoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.12); }
+}
+
+/* Default if no class is set */
+.bg {
+  animation: kb-ne 60s ease-in-out infinite alternate;
+}
+
+/* Direction classes */
+.bg.kb-ne { animation-name: kb-ne; }
+.bg.kb-nw { animation-name: kb-nw; }
+.bg.kb-se { animation-name: kb-se; }
+.bg.kb-sw { animation-name: kb-sw; }
+.bg.kb-zoom { animation-name: kb-zoom; }
+
+
+/* Respect OS/browser reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .bg {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Quick links (bottom-left icons) */
+/* .quick-links {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  grid-auto-rows: 44px;
+  gap: 12px;
+} */
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+
+  color: rgba(0, 0, 0, 0.7);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+
+  text-decoration: none;
+  font-size: 20px;
+
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.quick-link:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.quick-link:active {
+  transform: translateY(0);
+}
+
+/* Bottom bar: icons + search */
+.bottom-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Bottom bar: icons + search */
+.bottom-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-end; /* bottom align */
+  gap: 18px;
+}
+
+/* Links grid: 6 per row, grows upward */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  grid-auto-rows: 44px;
+  gap: 12px;
+
+  align-content: end; /* keep grid pinned to bottom */
+}
+
+/* Search stays aligned with bottom row */
+.search-bar {
+  flex: 1;
+  align-self: flex-end;
+}
+
+
+/* Search bar */
+.search-bar {
+  flex: 1;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+}
+
+.search-bar input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+
+  padding: 0 16px;
+  background: transparent;
+
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.search-bar input::placeholder {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.search-bar {
+  flex: 1;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+
+  overflow: hidden; /* keeps corners clean */
+}
+
+.search-bar input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+
+  padding: 0 14px;
+  background: transparent;
+
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.search-bar input::placeholder {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.engine-select {
+  height: 100%;
+  border: none;
+  outline: none;
+
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.25);
+
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+/* subtle separator */
+.engine-select {
+  border-left: 1px solid rgba(0, 0, 0, 0.14);
+}
