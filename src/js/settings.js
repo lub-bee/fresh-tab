@@ -4,6 +4,12 @@
 
 import { getStored, setStored } from "./services/storage.js";
 import {
+  getLocationSettings,
+  setLocationSettings,
+  getUnitsSettings,
+  setUnitsSettings,
+} from "./services/userSettings.js";
+import {
   QUICK_LINKS_KEY,
   DEFAULT_LINKS,
   sanitizeLinks,
@@ -20,11 +26,27 @@ const aboutVersionEl = document.getElementById("aboutVersion");
 const aboutDescriptionEl = document.getElementById("aboutDescription");
 const aboutDonateEl = document.getElementById("aboutDonate");
 const versionBadgeEl = document.getElementById("versionBadge");
+const locationModeSystemEl = document.getElementById("locationModeSystem");
+const locationModeCityEl = document.getElementById("locationModeCity");
+const systemTimezoneEl = document.getElementById("systemTimezone");
+const cityInputEl = document.getElementById("cityInput");
+const saveLocationEl = document.getElementById("saveLocation");
+const locationStatusEl = document.getElementById("locationStatus");
+const tempUnitSelectEl = document.getElementById("tempUnitSelect");
+const timeFormatSelectEl = document.getElementById("timeFormatSelect");
+const saveUnitsEl = document.getElementById("saveUnits");
+const unitsStatusEl = document.getElementById("unitsStatus");
 
 function setStatus(message, isError = false) {
   if (!statusEl) return;
   statusEl.textContent = message;
   statusEl.classList.toggle("is-error", isError);
+}
+
+function setInlineStatus(el, message, isError = false) {
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("is-error", isError);
 }
 
 function createRow(link) {
@@ -165,6 +187,123 @@ loadLinks().catch(err => {
   setStatus("Erreur lors du chargement.", true);
 });
 
+function setLocationModeUI(mode) {
+  if (locationModeSystemEl) locationModeSystemEl.checked = mode === "system";
+  if (locationModeCityEl) locationModeCityEl.checked = mode === "city";
+  if (cityInputEl) cityInputEl.disabled = mode !== "city";
+}
+
+async function loadLocation() {
+  const location = await getLocationSettings();
+  const systemTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "AUTO TIMEZONE";
+
+  if (systemTimezoneEl) systemTimezoneEl.textContent = systemTz;
+  if (cityInputEl) cityInputEl.value = location.cityQuery || "";
+  setLocationModeUI(location.mode);
+}
+
+async function fetchCityLocation(query) {
+  const params = new URLSearchParams({
+    name: query,
+    count: "1",
+    language: "en",
+    format: "json",
+  });
+  const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`);
+  if (!res.ok) throw new Error(`Geocoding error: ${res.status}`);
+  const data = await res.json();
+  const result = data?.results?.[0];
+  if (!result) return null;
+  return {
+    name: result.name,
+    country: result.country,
+    timezone: result.timezone,
+    latitude: result.latitude,
+    longitude: result.longitude,
+    admin1: result.admin1,
+  };
+}
+
+async function saveLocation() {
+  const isCity = locationModeCityEl?.checked;
+  if (!isCity) {
+    await setLocationSettings({ mode: "system" });
+    setInlineStatus(locationStatusEl, "Localisation systeme enregistree.");
+    setLocationModeUI("system");
+    return;
+  }
+
+  const query = cityInputEl?.value.trim();
+  if (!query) {
+    setInlineStatus(locationStatusEl, "Merci de saisir une ville.", true);
+    return;
+  }
+
+  try {
+    setInlineStatus(locationStatusEl, "Recherche en cours...");
+    const geo = await fetchCityLocation(query);
+    if (!geo) {
+      setInlineStatus(locationStatusEl, "Aucun resultat trouve.", true);
+      return;
+    }
+
+    const displayName = `${geo.country}/${geo.name}`;
+    await setLocationSettings({
+      mode: "city",
+      cityQuery: query,
+      displayName,
+      timezone: geo.timezone,
+      latitude: geo.latitude,
+      longitude: geo.longitude,
+    });
+
+    if (cityInputEl) cityInputEl.value = geo.name;
+    setInlineStatus(locationStatusEl, `Ville enregistree: ${displayName}.`);
+  } catch (err) {
+    console.error("[Settings] Location save failed:", err);
+    setInlineStatus(locationStatusEl, "Erreur lors de la sauvegarde.", true);
+  }
+}
+
+async function loadUnits() {
+  const units = await getUnitsSettings();
+  if (tempUnitSelectEl) tempUnitSelectEl.value = units.tempUnit;
+  if (timeFormatSelectEl) timeFormatSelectEl.value = units.timeFormat;
+}
+
+async function saveUnits() {
+  const tempUnit = tempUnitSelectEl?.value || "celsius";
+  const timeFormat = timeFormatSelectEl?.value || "12h";
+  await setUnitsSettings({ tempUnit, timeFormat });
+  setInlineStatus(unitsStatusEl, "Unites enregistrees.");
+}
+
+locationModeSystemEl?.addEventListener("change", () => setLocationModeUI("system"));
+locationModeCityEl?.addEventListener("change", () => setLocationModeUI("city"));
+saveLocationEl?.addEventListener("click", () => {
+  saveLocation().catch(err => {
+    console.error("[Settings] Location save failed:", err);
+    setInlineStatus(locationStatusEl, "Erreur lors de la sauvegarde.", true);
+  });
+});
+
+saveUnitsEl?.addEventListener("click", () => {
+  saveUnits().catch(err => {
+    console.error("[Settings] Units save failed:", err);
+    setInlineStatus(unitsStatusEl, "Erreur lors de la sauvegarde.", true);
+  });
+});
+
+loadLocation().catch(err => {
+  console.error("[Settings] Location load failed:", err);
+  setInlineStatus(locationStatusEl, "Erreur lors du chargement.", true);
+});
+
+loadUnits().catch(err => {
+  console.error("[Settings] Units load failed:", err);
+  setInlineStatus(unitsStatusEl, "Erreur lors du chargement.", true);
+});
+
 async function loadAbout() {
   try {
     const res = await fetch("../manifest.json", { cache: "no-store" });
@@ -176,7 +315,16 @@ async function loadAbout() {
     if (aboutDescriptionEl) aboutDescriptionEl.textContent = manifest.description || "--";
     if (versionBadgeEl) versionBadgeEl.textContent = `Version ${manifest.version || "--"}`;
 
-    const donateUrl = manifest?.developer?.donation_url || "";
+    let donateUrl = "";
+    try {
+      const aboutRes = await fetch("./about.json", { cache: "no-store" });
+      if (aboutRes.ok) {
+        const about = await aboutRes.json();
+        donateUrl = about?.donation_url || "";
+      }
+    } catch {
+      donateUrl = "";
+    }
     if (aboutDonateEl) {
       if (donateUrl) {
         aboutDonateEl.href = donateUrl;

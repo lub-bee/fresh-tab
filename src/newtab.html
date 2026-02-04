@@ -23,7 +23,7 @@
     <header class="hero">
       <div class="hero-left">
         <div class="hero-greeting">
-          <span class="sun">☀</span>
+          <i id="greetingIcon" class="sun fa-solid fa-sun" aria-hidden="true"></i>
           <span id="greetingText">GOOD MORNING</span>
           <span class="hero-line"></span>
         </div>
@@ -40,6 +40,11 @@
         <div class="hero-subrow">
           <span class="hero-subline"></span>
           <span id="location" class="hero-location">AUTO TIMEZONE</span>
+          <span id="weather" class="hero-weather" hidden>
+            <span class="hero-weather-sep">|</span>
+            <i id="weatherIcon" class="fa-solid fa-cloud" aria-hidden="true"></i>
+            <span id="weatherTemp">--°</span>
+          </span>
         </div>
       </div>
 
@@ -74,11 +79,25 @@
         />
 
         <select id="engineSelect" class="engine-select" aria-label="Search engine"></select>
-
       </form>
+      <button id="photoInfoBtn" class="info-btn" type="button" aria-haspopup="dialog" aria-controls="photoCreditsModal" title="Photo credits">i</button>
     </div>
 
   </main>
+
+  <div id="photoCreditsModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="photoCreditsTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <h2 id="photoCreditsTitle">Photo Credits</h2>
+        <button id="photoCreditsClose" class="btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+      <p id="photoCreditsText" class="modal-text">Credits indisponibles.</p>
+      <div class="modal-actions">
+        <a id="photoCreditsLink" class="modal-link" href="#" target="_blank" rel="noreferrer">Voir sur Unsplash</a>
+      </div>
+    </div>
+  </div>
 
   <!-- <script src="./js/main.js" defer></script> -->
   <script src="./js/main.js" type="module"></script>

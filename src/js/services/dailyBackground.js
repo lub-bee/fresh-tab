@@ -4,6 +4,7 @@
 
 import { fetchDailyImagesPack, pickImageForToday } from "./dailyImagesApi.js";
 import { setBackgroundImage } from "./background.js";
+import { setPhotoCredits } from "./photoCredits.js";
 
 export async function ensureDailyApiBackground() {
   const pack = await fetchDailyImagesPack();
@@ -11,4 +12,5 @@ export async function ensureDailyApiBackground() {
 
   // expected fields: chosen.imageUrl
   setBackgroundImage(chosen?.imageUrl || chosen?.image_url || chosen?.url || "");
+  setPhotoCredits(chosen?.credit || chosen);
 }

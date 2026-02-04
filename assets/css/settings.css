@@ -131,6 +131,43 @@ body {
   padding: 16px;
 }
 
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.option-label {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-hint {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.option-input,
+.option-select {
+  min-width: 220px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.option-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
 .list-header,
 .link-row {
   display: grid;
@@ -309,6 +346,16 @@ body {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+
+  .option-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .option-input,
+  .option-select {
+    width: 100%;
   }
 
   .about-row {

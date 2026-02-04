@@ -13,6 +13,10 @@ body {
   overflow-x: hidden;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Fullscreen background layer */
 .bg {
   /* Ken Burns effect */
@@ -151,6 +155,26 @@ body {
   white-space: nowrap;
 }
 
+.hero-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+  letter-spacing: 0.12em;
+}
+
+.hero-weather-sep {
+  opacity: 0.6;
+}
+
+.hero-weather i {
+  font-size: 14px;
+}
+
+.hero-weather span {
+  font-weight: 600;
+}
+
 /* Right rail */
 .hero-right {
   display: flex;
@@ -199,6 +223,7 @@ body {
   font-weight: 650;
   text-transform: uppercase;
   opacity: 0.75;
+  align-self: center;
 }
 
 /* Ken Burns presets */
@@ -343,4 +368,97 @@ body {
 
   cursor: pointer;
   border-left: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.info-btn {
+  height: 44px;
+  width: 44px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.info-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal[hidden] {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 92vw);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.modal-text {
+  margin: 12px 0 16px 0;
+  color: rgba(0, 0, 0, 0.75);
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-link {
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.modal-link:hover {
+  border-bottom-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-card .btn-icon {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.7);
 }
