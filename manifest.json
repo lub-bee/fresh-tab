@@ -3,8 +3,15 @@
   "name": "Fresh Tab",
   "version": "0.1.0",
   "description": "Custom new tab page with time, weather, links, and refreshing background.",
+  "developer": {
+    "donation_url": "https://buymeacoffee.com/lubbee"
+  },
   "chrome_url_overrides": {
     "newtab": "src/newtab.html"
+  },
+  "options_ui": {
+    "page": "src/settings.html",
+    "open_in_tab": true
   },
   "permissions": [
     "storage"

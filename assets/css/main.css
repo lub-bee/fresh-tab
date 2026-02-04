@@ -27,7 +27,7 @@ body {
   /* Ken Burns base */
   transform: scale(1.06);
   will-change: transform;
-  animation: kenburns 60s ease-in-out infinite alternate;
+  animation: kb-ne 60s ease-in-out infinite alternate;
 
   opacity: 0;
   transition: opacity 600ms ease;
@@ -43,8 +43,13 @@ body {
 .hero {
   position: relative;
   z-index: 1;
-    width: 100%;
+  width: 100%;
   box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 36px 0 36px;
+  color: rgba(0, 0, 0, 0.72);
 }
 
 /* Improve readability on busy images */
@@ -58,21 +63,10 @@ body {
   border-radius: 10px;
 }
 
-
 .app {
   min-height: 100vh;
   overflow-x: hidden;
 }
-
-/* Top cartouche */
-.hero {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 28px 36px 0 36px;
-  color: rgba(0, 0, 0, 0.72);
-}
-
 .hero-left {
   flex: 1;
   max-width: 980px;
@@ -233,11 +227,6 @@ body {
   to   { transform: scale(1.12); }
 }
 
-/* Default if no class is set */
-.bg {
-  animation: kb-ne 60s ease-in-out infinite alternate;
-}
-
 /* Direction classes */
 .bg.kb-ne { animation-name: kb-ne; }
 .bg.kb-nw { animation-name: kb-nw; }
@@ -253,19 +242,6 @@ body {
     transform: none;
   }
 }
-
-/* Quick links (bottom-left icons) */
-/* .quick-links {
-  position: fixed;
-  bottom: 28px;
-  left: 28px;
-  z-index: 2;
-
-  display: grid;
-  grid-template-columns: repeat(6, 44px);
-  grid-auto-rows: 44px;
-  gap: 12px;
-} */
 
 .quick-link {
   display: flex;
@@ -284,15 +260,16 @@ body {
   font-size: 20px;
 
   transition: transform 0.15s ease, background 0.15s ease;
+  transform: scaleY(-1);
 }
 
 .quick-link:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scaleY(-1);
   background: rgba(255, 255, 255, 0.8);
 }
 
 .quick-link:active {
-  transform: translateY(0);
+  transform: translateY(0) scaleY(-1);
 }
 
 /* Bottom bar: icons + search */
@@ -308,33 +285,17 @@ body {
   gap: 18px;
 }
 
-/* Bottom bar: icons + search */
-.bottom-bar {
-  position: fixed;
-  bottom: 28px;
-  left: 28px;
-  right: 28px;
-  z-index: 2;
-
-  display: flex;
-  align-items: flex-end; /* bottom align */
-  gap: 18px;
-}
-
-/* Links grid: 6 per row, grows upward */
+/* Keep your existing quick-links grid style */
 .quick-links {
   display: grid;
   grid-template-columns: repeat(6, 44px);
   grid-auto-rows: 44px;
   gap: 12px;
 
-  align-content: end; /* keep grid pinned to bottom */
-}
+  align-content: end;          /* stick the grid to the bottom */
+  justify-content: start;
 
-/* Search stays aligned with bottom row */
-.search-bar {
-  flex: 1;
-  align-self: flex-end;
+  transform: scaleY(-1);       /* flip rows vertically */
 }
 
 
@@ -345,6 +306,7 @@ body {
 
   display: flex;
   align-items: center;
+  align-self: flex-end;
 
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(6px);
@@ -368,37 +330,6 @@ body {
   color: rgba(0, 0, 0, 0.45);
 }
 
-.search-bar {
-  flex: 1;
-  height: 44px;
-
-  display: flex;
-  align-items: center;
-
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(6px);
-  border-radius: 10px;
-
-  overflow: hidden; /* keeps corners clean */
-}
-
-.search-bar input {
-  flex: 1;
-  height: 100%;
-  border: none;
-  outline: none;
-
-  padding: 0 14px;
-  background: transparent;
-
-  font-size: 16px;
-  color: rgba(0, 0, 0, 0.8);
-}
-
-.search-bar input::placeholder {
-  color: rgba(0, 0, 0, 0.45);
-}
-
 .engine-select {
   height: 100%;
   border: none;
@@ -411,9 +342,5 @@ body {
   font-size: 14px;
 
   cursor: pointer;
-}
-
-/* subtle separator */
-.engine-select {
   border-left: 1px solid rgba(0, 0, 0, 0.14);
 }

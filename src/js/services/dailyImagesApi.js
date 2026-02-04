@@ -27,7 +27,9 @@ export function pickImageForToday(pack) {
 
   // Compare by date only
   const anchor = ymdToUtc(pack.anchorDateUtc);
+  if (!anchor) return current || prev || next || null;
   const localToday = ymdToUtc(localYmd(new Date()));
+  if (!localToday) return current || prev || next || null;
 
   const diffDays = Math.round((localToday - anchor) / 86400000);
 
@@ -44,6 +46,11 @@ function localYmd(date) {
 }
 
 function ymdToUtc(ymd) {
+  if (typeof ymd !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+    return null;
+  }
   const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (Number.isNaN(date.getTime())) return null;
+  return date;
 }
