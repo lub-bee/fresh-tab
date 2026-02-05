@@ -7,6 +7,7 @@
 import { initCartouche } from "./services/cartouche.js";
 import { ensureDailyApiBackground } from "./services/dailyBackground.js";
 import { ensureDailyMotionPreset } from "./services/dailyMotion.js";
+import { initHoverPalette } from "./services/hoverPalette.js";
 import { setupPhotoCreditsModal } from "./services/photoCredits.js";
 import { setupSearchBar } from "./services/searchBar.js";
 import { setupQuickLinks } from "./services/quickLinks.js";
@@ -34,6 +35,9 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   setupPhotoCreditsModal();
+  initHoverPalette().catch(err => {
+    console.warn("[Custom New Tab] Hover palette init failed:", err);
+  });
 
   setupSearchBar().catch(err => {
     console.warn("[Custom New Tab] Search setup failed:", err);

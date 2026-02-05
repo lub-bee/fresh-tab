@@ -20,6 +20,7 @@ export const DEFAULT_UNITS = {
   tempUnit: "celsius",
   timeFormat: "12h",
   dateFormat: "ymd",
+  colorPop: false,
 };
 
 function normalizeLocation(raw) {
@@ -50,7 +51,9 @@ function normalizeUnits(raw) {
   ]);
   const dateFormat = allowedDateFormats.has(raw.dateFormat) ? raw.dateFormat : "ymd";
 
-  return { tempUnit, timeFormat, dateFormat };
+  const colorPop = typeof raw.colorPop === "boolean" ? raw.colorPop : DEFAULT_UNITS.colorPop;
+
+  return { tempUnit, timeFormat, dateFormat, colorPop };
 }
 
 export async function getLocationSettings() {

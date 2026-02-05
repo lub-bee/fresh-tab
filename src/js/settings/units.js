@@ -7,6 +7,7 @@ import { getUnitsSettings, setUnitsSettings } from "../services/userSettings.js"
 const tempUnitSelectEl = document.getElementById("tempUnitSelect");
 const timeFormatSelectEl = document.getElementById("timeFormatSelect");
 const dateFormatSelectEl = document.getElementById("dateFormatSelect");
+const colorPopToggleEl = document.getElementById("colorPopToggle");
 const saveUnitsEl = document.getElementById("saveUnits");
 const unitsStatusEl = document.getElementById("unitsStatus");
 
@@ -21,13 +22,15 @@ async function loadUnits() {
   if (tempUnitSelectEl) tempUnitSelectEl.value = units.tempUnit;
   if (timeFormatSelectEl) timeFormatSelectEl.value = units.timeFormat;
   if (dateFormatSelectEl) dateFormatSelectEl.value = units.dateFormat;
+  if (colorPopToggleEl) colorPopToggleEl.checked = Boolean(units.colorPop);
 }
 
 async function saveUnits() {
   const tempUnit = tempUnitSelectEl?.value || "celsius";
   const timeFormat = timeFormatSelectEl?.value || "12h";
   const dateFormat = dateFormatSelectEl?.value || "ymd";
-  await setUnitsSettings({ tempUnit, timeFormat, dateFormat });
+  const colorPop = Boolean(colorPopToggleEl?.checked);
+  await setUnitsSettings({ tempUnit, timeFormat, dateFormat, colorPop });
   setInlineStatus(unitsStatusEl, "Units saved.");
 }
 

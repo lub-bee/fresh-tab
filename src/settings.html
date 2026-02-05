@@ -114,16 +114,16 @@
         </div>
       </details>
 
-      <!-- Units -->
+      <!-- Display -->
       <details class="accordion-item">
         <summary class="accordion-header">
-          <span>Units</span>
-          <span class="accordion-hint">Temperature & time</span>
+          <span>Display</span>
+          <span class="accordion-hint">Time & appearance</span>
         </summary>
         <div class="accordion-panel">
           <div class="panel-title">
-            <h2>Units</h2>
-            <p>Select how temperature and time are displayed.</p>
+            <h2>Display</h2>
+            <p>Select how time, temperature, and color effects are displayed.</p>
           </div>
           <div class="card">
             <div class="option-row">
@@ -149,6 +149,10 @@
                 <option value="dmy_short">DD MMM YYYY</option>
                 <option value="mdy_short">MMM DD, YYYY</option>
               </select>
+            </div>
+            <div class="option-row">
+              <label for="colorPopToggle" class="option-label">Color pop on hover</label>
+              <input id="colorPopToggle" class="option-input" type="checkbox" />
             </div>
             <div class="option-actions">
               <button id="saveUnits" class="btn btn-primary" type="button">Save</button>

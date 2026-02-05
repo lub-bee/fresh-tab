@@ -111,6 +111,7 @@ body {
   line-height: 0.95;
   font-weight: 650;
   letter-spacing: 0.02em;
+  transition: color 200ms ease;
 }
 
 .hero-meta {
@@ -211,6 +212,7 @@ body {
   font-weight: 650;
   opacity: 0.9;
   line-height: 1.2;
+  transition: color 200ms ease;
 }
 
 
@@ -297,6 +299,16 @@ body {
 
   transition: transform 0.15s ease, background 0.15s ease;
   transform: scaleY(-1);
+}
+
+.quick-link i,
+.hero-greeting .sun,
+.hero-weather i {
+  transition: color 200ms ease;
+}
+
+.colorized-letter {
+  transition: color 200ms ease;
 }
 
 .quick-link:hover {
