@@ -18,129 +18,25 @@
     <header class="page-header">
       <div>
         <h1>Fresh Tab - Settings</h1>
-        <p>Configure tes options sans toucher au code.</p>
+        <p>Customize your start page and shortcuts.</p>
       </div>
     </header>
 
     <section class="accordion" id="settingsAccordion">
+      <!-- About -->
       <details class="accordion-item" open>
-        <summary class="accordion-header">
-          <span>Localisation & Meteo</span>
-          <span class="accordion-hint">Fuseau horaire et ville</span>
-        </summary>
-        <div class="accordion-panel">
-          <div class="panel-title">
-            <h2>Localisation</h2>
-            <p>Par defaut, on utilise le fuseau horaire systeme. Tu peux choisir une ville pour activer la meteo.</p>
-          </div>
-
-          <div class="card">
-            <div class="option-row">
-              <label class="option-label">
-                <input type="radio" name="locationMode" id="locationModeSystem" value="system" />
-                Utiliser le fuseau horaire systeme
-              </label>
-              <span id="systemTimezone" class="option-hint">--</span>
-            </div>
-
-            <div class="option-row">
-              <label class="option-label">
-                <input type="radio" name="locationMode" id="locationModeCity" value="city" />
-                Utiliser une ville
-              </label>
-              <input id="cityInput" class="option-input" type="text" placeholder="Ex: Sendai" />
-            </div>
-
-            <div class="option-actions">
-              <button id="saveLocation" class="btn btn-primary" type="button">Enregistrer la localisation</button>
-              <span id="locationStatus" class="status" role="status" aria-live="polite"></span>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="accordion-item">
-        <summary class="accordion-header">
-          <span>Unites</span>
-          <span class="accordion-hint">Temperature & heure</span>
-        </summary>
-        <div class="accordion-panel">
-          <div class="panel-title">
-            <h2>Unites</h2>
-            <p>Choisis les unites d'affichage pour la temperature et l'heure.</p>
-          </div>
-          <div class="card">
-            <div class="option-row">
-              <label for="tempUnitSelect" class="option-label">Temperature</label>
-              <select id="tempUnitSelect" class="option-select">
-                <option value="celsius">Celsius (°C)</option>
-                <option value="fahrenheit">Fahrenheit (°F)</option>
-              </select>
-            </div>
-            <div class="option-row">
-              <label for="timeFormatSelect" class="option-label">Heure</label>
-              <select id="timeFormatSelect" class="option-select">
-                <option value="12h">12h</option>
-                <option value="24h">24h</option>
-              </select>
-            </div>
-            <div class="option-actions">
-              <button id="saveUnits" class="btn btn-primary" type="button">Enregistrer les unites</button>
-              <span id="unitsStatus" class="status" role="status" aria-live="polite"></span>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="accordion-item" open>
-        <summary class="accordion-header">
-          <span>Quick Links</span>
-          <span class="accordion-hint">Gere tes raccourcis</span>
-        </summary>
-        <div class="accordion-panel">
-          <div class="panel-header">
-            <div class="panel-title">
-              <h2>Quick Links</h2>
-              <p>Modifie tes raccourcis sans toucher au code.</p>
-            </div>
-            <div class="header-actions">
-              <button id="resetDefaults" class="btn btn-ghost" type="button">Restaurer par defaut</button>
-              <button id="addLink" class="btn" type="button">Ajouter un lien</button>
-            </div>
-          </div>
-
-          <section class="card">
-            <div class="list-header">
-              <span>Titre</span>
-              <span>URL</span>
-              <span>Icone (Font Awesome)</span>
-              <span></span>
-            </div>
-            <ul id="linksList" class="links-list" aria-label="Liste des quick links"></ul>
-          </section>
-
-          <footer class="page-footer">
-            <div id="status" class="status" role="status" aria-live="polite"></div>
-            <div class="footer-actions">
-              <button id="saveLinks" class="btn btn-primary" type="button">Enregistrer</button>
-            </div>
-          </footer>
-        </div>
-      </details>
-
-      <details class="accordion-item">
         <summary class="accordion-header">
           <span>About</span>
-          <span class="accordion-hint">Infos & donation</span>
+          <span class="accordion-hint">Info & support</span>
         </summary>
         <div class="accordion-panel">
           <div class="panel-title">
             <h2>About</h2>
-            <p>Infos sur l'extension et comment la soutenir.</p>
+            <p>Extension info and ways to support it.</p>
           </div>
           <div id="aboutCard" class="about-card" aria-live="polite">
             <div class="about-row">
-              <span class="about-label">Nom</span>
+              <span class="about-label">Name</span>
               <span id="aboutName" class="about-value">--</span>
             </div>
             <div class="about-row">
@@ -154,12 +50,141 @@
             <div class="about-row">
               <span class="about-label">Donation</span>
               <span class="about-value">
-                <a id="aboutDonate" class="about-link" href="#" target="_blank" rel="noreferrer">--</a>
+                <!-- <a id="aboutDonate" class="about-link" href="#" target="_blank" rel="noreferrer">--</a> -->
+                 <a href='https://ko-fi.com/F1F1S4QXN' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
               </span>
+            </div>
+          </div>
+          <div class="panel-title photo-credits-header">
+            <h2>Photo of the day</h2>
+            <p>Credits for the image shown on the new tab.</p>
+          </div>
+          <div id="photoCreditsCard" class="about-card" aria-live="polite">
+            <div class="about-row">
+              <span class="about-label">Photographer</span>
+              <span id="photoCreditName" class="about-value">--</span>
+            </div>
+            <div class="about-row">
+              <span class="about-label">Source</span>
+              <span id="photoCreditSource" class="about-value">--</span>
+            </div>
+            <div class="about-row">
+              <span class="about-label">Link</span>
+              <a id="photoCreditLink" class="about-link" href="#" target="_blank" rel="noreferrer">--</a>
             </div>
           </div>
         </div>
       </details>
+
+      <!-- Quick Links -->
+      <details class="accordion-item" open>
+        <summary class="accordion-header">
+          <span>Quick Links</span>
+          <span class="accordion-hint">Manage shortcuts</span>
+        </summary>
+        <div class="accordion-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>Quick Links</h2>
+              <p>Edit your shortcuts in a simple list.</p>
+            </div>
+            <div class="header-actions">
+              <button id="resetDefaults" class="btn btn-ghost" type="button">Restore defaults</button>
+              <button id="addLink" class="btn" type="button">Add link</button>
+            </div>
+          </div>
+
+          <section class="card">
+            <div class="list-header">
+              <span>Title</span>
+              <span>URL</span>
+              <span>Icon (Font Awesome)</span>
+              <span></span>
+            </div>
+            <ul id="linksList" class="links-list" aria-label="Quick links list"></ul>
+          </section>
+
+          <footer class="page-footer">
+            <div class="footer-actions">
+              <button id="saveLinks" class="btn btn-primary" type="button">Save</button>
+            </div>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+          </footer>
+        </div>
+      </details>
+
+      <!-- Units -->
+      <details class="accordion-item">
+        <summary class="accordion-header">
+          <span>Units</span>
+          <span class="accordion-hint">Temperature & time</span>
+        </summary>
+        <div class="accordion-panel">
+          <div class="panel-title">
+            <h2>Units</h2>
+            <p>Select how temperature and time are displayed.</p>
+          </div>
+          <div class="card">
+            <div class="option-row">
+              <label for="tempUnitSelect" class="option-label">Temperature</label>
+              <select id="tempUnitSelect" class="option-select">
+                <option value="celsius">Celsius (°C)</option>
+                <option value="fahrenheit">Fahrenheit (°F)</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <label for="timeFormatSelect" class="option-label">Time format</label>
+              <select id="timeFormatSelect" class="option-select">
+                <option value="12h">12h</option>
+                <option value="24h">24h</option>
+              </select>
+            </div>
+            <div class="option-actions">
+              <button id="saveUnits" class="btn btn-primary" type="button">Save</button>
+              <span id="unitsStatus" class="status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+      
+      <!-- Location & meteo -->
+      <details class="accordion-item">
+        <summary class="accordion-header">
+          <span>Location & Weather</span>
+          <span class="accordion-hint">Timezone and city</span>
+        </summary>
+        <div class="accordion-panel">
+          <div class="panel-title">
+            <h2>Location</h2>
+            <p>By default, the system timezone is used. Pick a city to enable weather.</p>
+          </div>
+
+          <div class="card">
+            <div class="option-row">
+              <label class="option-label">
+                <input type="radio" name="locationMode" id="locationModeSystem" value="system" />
+                Use system timezone
+              </label>
+              <span id="systemTimezone" class="option-hint">--</span>
+            </div>
+
+            <div class="option-row">
+              <label class="option-label">
+                <input type="radio" name="locationMode" id="locationModeCity" value="city" />
+                Use a city
+              </label>
+              <input id="cityInput" class="option-input" type="text" placeholder="Ex: Paris" />
+            </div>
+
+            <div class="option-actions">
+              <button id="saveLocation" class="btn btn-primary" type="button">Save</button>
+              <span id="locationStatus" class="status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      
     </section>
   </main>
 

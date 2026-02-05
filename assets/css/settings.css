@@ -86,6 +86,8 @@ body {
   gap: 12px;
   font-weight: 700;
   font-size: 15px;
+  background: #f3f4f6;
+  transition: background 0.2s ease;
 }
 
 .accordion-hint {
@@ -98,6 +100,7 @@ body {
 
 .accordion-item[open] .accordion-header {
   border-bottom: 1px solid #e5e7eb;
+  background: #eef2f7;
 }
 
 .accordion-panel {
@@ -105,6 +108,24 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.25s ease;
+}
+
+.accordion-item[open] .accordion-panel {
+  max-height: 1200px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-header,
+  .accordion-panel {
+    transition: none;
+  }
 }
 
 .panel-header {
@@ -250,7 +271,7 @@ body {
 .page-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
 }
 
 .about-card {
@@ -261,6 +282,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.photo-credits-header {
+  margin-top: 6px;
 }
 
 .about-row {

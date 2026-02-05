@@ -15,6 +15,7 @@ import {
   sanitizeLinks,
   isValidUrl,
 } from "./services/quickLinks.js";
+import { fetchDailyImagesPack, pickImageForToday } from "./services/dailyImagesApi.js";
 
 const listEl = document.getElementById("linksList");
 const addBtn = document.getElementById("addLink");
@@ -25,6 +26,9 @@ const aboutNameEl = document.getElementById("aboutName");
 const aboutVersionEl = document.getElementById("aboutVersion");
 const aboutDescriptionEl = document.getElementById("aboutDescription");
 const aboutDonateEl = document.getElementById("aboutDonate");
+const photoCreditNameEl = document.getElementById("photoCreditName");
+const photoCreditSourceEl = document.getElementById("photoCreditSource");
+const photoCreditLinkEl = document.getElementById("photoCreditLink");
 const versionBadgeEl = document.getElementById("versionBadge");
 const locationModeSystemEl = document.getElementById("locationModeSystem");
 const locationModeCityEl = document.getElementById("locationModeCity");
@@ -55,7 +59,7 @@ function createRow(link) {
 
   const titleInput = document.createElement("input");
   titleInput.type = "text";
-  titleInput.placeholder = "Titre (ex: GitHub)";
+  titleInput.placeholder = "Title (e.g. GitHub)";
   titleInput.value = link?.title || "";
 
   const urlInput = document.createElement("input");
@@ -74,7 +78,7 @@ function createRow(link) {
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
   removeBtn.className = "btn btn-ghost btn-icon";
-  removeBtn.title = "Supprimer";
+  removeBtn.title = "Remove";
   removeBtn.innerHTML = "<i class=\"fa-solid fa-trash\"></i>";
 
   removeBtn.addEventListener("click", () => {
@@ -149,19 +153,19 @@ async function loadLinks() {
 async function saveLinks() {
   const rawLinks = readLinksFromUI();
   if (!validateLinks(rawLinks)) {
-    setStatus("Merci de corriger les champs en rouge.", true);
+    setStatus("Please fix the highlighted fields.", true);
     return;
   }
 
   const sanitized = sanitizeLinks(rawLinks);
   await setStored({ [QUICK_LINKS_KEY]: sanitized });
-  setStatus("Enregistre avec succes.");
+  setStatus("Saved successfully.");
 }
 
 async function resetLinks() {
   await setStored({ [QUICK_LINKS_KEY]: DEFAULT_LINKS });
   renderLinks(DEFAULT_LINKS);
-  setStatus("Restaurer par defaut.");
+  setStatus("Defaults restored.");
 }
 
 addBtn?.addEventListener("click", () => {
@@ -171,20 +175,20 @@ addBtn?.addEventListener("click", () => {
 saveBtn?.addEventListener("click", () => {
   saveLinks().catch(err => {
     console.error("[Settings] Save failed:", err);
-    setStatus("Erreur lors de l'enregistrement.", true);
+    setStatus("Error while saving.", true);
   });
 });
 
 resetBtn?.addEventListener("click", () => {
   resetLinks().catch(err => {
     console.error("[Settings] Reset failed:", err);
-    setStatus("Erreur lors de la restauration.", true);
+    setStatus("Error while restoring.", true);
   });
 });
 
 loadLinks().catch(err => {
   console.error("[Settings] Load failed:", err);
-  setStatus("Erreur lors du chargement.", true);
+  setStatus("Error while loading.", true);
 });
 
 function setLocationModeUI(mode) {
@@ -228,22 +232,22 @@ async function saveLocation() {
   const isCity = locationModeCityEl?.checked;
   if (!isCity) {
     await setLocationSettings({ mode: "system" });
-    setInlineStatus(locationStatusEl, "Localisation systeme enregistree.");
+    setInlineStatus(locationStatusEl, "System location saved.");
     setLocationModeUI("system");
     return;
   }
 
   const query = cityInputEl?.value.trim();
   if (!query) {
-    setInlineStatus(locationStatusEl, "Merci de saisir une ville.", true);
+    setInlineStatus(locationStatusEl, "Please enter a city.", true);
     return;
   }
 
   try {
-    setInlineStatus(locationStatusEl, "Recherche en cours...");
+    setInlineStatus(locationStatusEl, "Searching...");
     const geo = await fetchCityLocation(query);
     if (!geo) {
-      setInlineStatus(locationStatusEl, "Aucun resultat trouve.", true);
+      setInlineStatus(locationStatusEl, "No results found.", true);
       return;
     }
 
@@ -258,10 +262,10 @@ async function saveLocation() {
     });
 
     if (cityInputEl) cityInputEl.value = geo.name;
-    setInlineStatus(locationStatusEl, `Ville enregistree: ${displayName}.`);
+    setInlineStatus(locationStatusEl, `City saved: ${displayName}.`);
   } catch (err) {
     console.error("[Settings] Location save failed:", err);
-    setInlineStatus(locationStatusEl, "Erreur lors de la sauvegarde.", true);
+    setInlineStatus(locationStatusEl, "Error while saving.", true);
   }
 }
 
@@ -275,7 +279,7 @@ async function saveUnits() {
   const tempUnit = tempUnitSelectEl?.value || "celsius";
   const timeFormat = timeFormatSelectEl?.value || "12h";
   await setUnitsSettings({ tempUnit, timeFormat });
-  setInlineStatus(unitsStatusEl, "Unites enregistrees.");
+  setInlineStatus(unitsStatusEl, "Units saved.");
 }
 
 locationModeSystemEl?.addEventListener("change", () => setLocationModeUI("system"));
@@ -283,25 +287,25 @@ locationModeCityEl?.addEventListener("change", () => setLocationModeUI("city"));
 saveLocationEl?.addEventListener("click", () => {
   saveLocation().catch(err => {
     console.error("[Settings] Location save failed:", err);
-    setInlineStatus(locationStatusEl, "Erreur lors de la sauvegarde.", true);
+    setInlineStatus(locationStatusEl, "Error while saving.", true);
   });
 });
 
 saveUnitsEl?.addEventListener("click", () => {
   saveUnits().catch(err => {
     console.error("[Settings] Units save failed:", err);
-    setInlineStatus(unitsStatusEl, "Erreur lors de la sauvegarde.", true);
+    setInlineStatus(unitsStatusEl, "Error while saving.", true);
   });
 });
 
 loadLocation().catch(err => {
   console.error("[Settings] Location load failed:", err);
-  setInlineStatus(locationStatusEl, "Erreur lors du chargement.", true);
+  setInlineStatus(locationStatusEl, "Error while loading.", true);
 });
 
 loadUnits().catch(err => {
   console.error("[Settings] Units load failed:", err);
-  setInlineStatus(unitsStatusEl, "Erreur lors du chargement.", true);
+  setInlineStatus(unitsStatusEl, "Error while loading.", true);
 });
 
 async function loadAbout() {
@@ -328,10 +332,10 @@ async function loadAbout() {
     if (aboutDonateEl) {
       if (donateUrl) {
         aboutDonateEl.href = donateUrl;
-        aboutDonateEl.textContent = "Faire un don";
+        aboutDonateEl.textContent = "Donate";
       } else {
         aboutDonateEl.href = "#";
-        aboutDonateEl.textContent = "Aucun lien";
+        aboutDonateEl.textContent = "No link";
         aboutDonateEl.setAttribute("aria-disabled", "true");
       }
     }
@@ -340,9 +344,99 @@ async function loadAbout() {
     if (aboutNameEl) aboutNameEl.textContent = "Fresh Tab";
     if (aboutVersionEl) aboutVersionEl.textContent = "--";
     if (aboutDescriptionEl) aboutDescriptionEl.textContent = "--";
-    if (aboutDonateEl) aboutDonateEl.textContent = "Indisponible";
+    if (aboutDonateEl) aboutDonateEl.textContent = "Unavailable";
     if (versionBadgeEl) versionBadgeEl.textContent = "Version --";
   }
 }
 
 loadAbout();
+
+function normalizeCredits(data) {
+  if (!data || typeof data !== "object") return null;
+
+  const credit = data.credit && typeof data.credit === "object" ? data.credit : data;
+
+  const photographer =
+    credit.photographerName ||
+    data.photographer ||
+    data.author ||
+    data.user?.name ||
+    credit.name ||
+    credit.author ||
+    "";
+
+  const profileUrl =
+    credit.photographerUrl ||
+    data.photographer_url ||
+    data.author_url ||
+    data.user?.link ||
+    credit.url ||
+    "";
+
+  const photoUrl =
+    credit.unsplashPhotoUrl ||
+    data.photo_url ||
+    data.image_page ||
+    data.link ||
+    credit.photo_url ||
+    "";
+
+  const source =
+    credit.unsplashName ||
+    data.source ||
+    credit.source ||
+    "Unsplash";
+
+  const sourceUrl =
+    credit.unsplashUrl ||
+    data.source_url ||
+    credit.source_url ||
+    "";
+
+  if (!photographer && !photoUrl) return null;
+
+  return { photographer, profileUrl, photoUrl, source, sourceUrl };
+}
+
+function setPhotoCreditsFallback() {
+  if (photoCreditNameEl) photoCreditNameEl.textContent = "Unavailable";
+  if (photoCreditSourceEl) photoCreditSourceEl.textContent = "--";
+  if (photoCreditLinkEl) {
+    photoCreditLinkEl.href = "#";
+    photoCreditLinkEl.textContent = "Link unavailable";
+    photoCreditLinkEl.setAttribute("aria-disabled", "true");
+  }
+}
+
+async function loadPhotoCredits() {
+  if (!photoCreditNameEl && !photoCreditSourceEl && !photoCreditLinkEl) return;
+
+  try {
+    const pack = await fetchDailyImagesPack();
+    const chosen = pickImageForToday(pack);
+    const credits = normalizeCredits(chosen?.credit || chosen);
+    if (!credits) {
+      setPhotoCreditsFallback();
+      return;
+    }
+
+    if (photoCreditNameEl) photoCreditNameEl.textContent = credits.photographer || "Photographer";
+    if (photoCreditSourceEl) photoCreditSourceEl.textContent = credits.source || "Unsplash";
+
+    if (photoCreditLinkEl) {
+      const href = credits.photoUrl || credits.profileUrl || credits.sourceUrl || "#";
+      photoCreditLinkEl.href = href;
+      photoCreditLinkEl.textContent = href === "#" ? "Link unavailable" : "View photo";
+      if (href === "#") {
+        photoCreditLinkEl.setAttribute("aria-disabled", "true");
+      } else {
+        photoCreditLinkEl.removeAttribute("aria-disabled");
+      }
+    }
+  } catch (err) {
+    console.error("[Settings] Photo credits load failed:", err);
+    setPhotoCreditsFallback();
+  }
+}
+
+loadPhotoCredits();
