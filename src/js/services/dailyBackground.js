@@ -19,5 +19,18 @@ export async function ensureDailyApiBackground() {
 
   if (chosen?.credit) {
     await setStored({ [PHOTO_CREDITS_KEY]: chosen.credit });
+
+    const downloadUrl =
+      chosen.credit.unsplashDownloadUrl ||
+      chosen.credit.downloadUrl ||
+      chosen.credit.download_location ||
+      chosen.credit.unsplashDownloadLocation ||
+      "";
+
+    if (downloadUrl) {
+      fetch(downloadUrl, { cache: "no-store" }).catch(err => {
+        console.warn("[Custom New Tab] Unsplash download trigger failed:", err);
+      });
+    }
   }
 }

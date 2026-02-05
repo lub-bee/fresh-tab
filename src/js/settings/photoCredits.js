@@ -35,7 +35,7 @@ async function loadPhotoCredits() {
       if (photoCreditSourceEl) photoCreditSourceEl.textContent = cached.source || "Unsplash";
       if (photoCreditLinkEl) {
         photoCreditLinkEl.href = href;
-        photoCreditLinkEl.textContent = href === "#" ? "Link unavailable" : "View photo";
+        photoCreditLinkEl.textContent = href === "#" ? "Link unavailable" : "View on Unsplash";
         if (href === "#") {
           photoCreditLinkEl.setAttribute("aria-disabled", "true");
         } else {
@@ -63,7 +63,7 @@ async function loadPhotoCredits() {
     if (photoCreditLinkEl) {
       const href = credits.photoUrl || credits.profileUrl || credits.sourceUrl || "#";
       photoCreditLinkEl.href = href;
-      photoCreditLinkEl.textContent = href === "#" ? "Link unavailable" : "View photo";
+      photoCreditLinkEl.textContent = href === "#" ? "Link unavailable" : "View on Unsplash";
       if (href === "#") {
         photoCreditLinkEl.setAttribute("aria-disabled", "true");
       } else {

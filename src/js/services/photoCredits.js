@@ -25,20 +25,20 @@ function updateModalUI(credits) {
   if (!text || !link) return;
 
   if (!credits) {
-    text.textContent = "Credits indisponibles.";
+    text.textContent = "Credits unavailable.";
     link.href = "#";
-    link.textContent = "Voir sur Unsplash";
+    link.textContent = "View on Unsplash";
     link.setAttribute("aria-disabled", "true");
     return;
   }
 
   const name = credits.photographer || "Photographer";
   const source = credits.source || "Unsplash";
-  text.textContent = `Photo par ${name} sur ${source}.`;
+  text.innerHTML = `Photo by <strong>${name}</strong> on ${source}.`;
 
   const href = credits.photoUrl || credits.profileUrl || credits.sourceUrl || "#";
   link.href = href;
-  link.textContent = `Voir sur ${source}`;
+  link.textContent = `View on ${source}`;
   if (href === "#") link.setAttribute("aria-disabled", "true");
   else link.removeAttribute("aria-disabled");
 }

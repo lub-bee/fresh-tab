@@ -36,7 +36,7 @@ async function loadAbout() {
         aboutDonateEl.textContent = "Donate";
       } else {
         aboutDonateEl.href = "#";
-        aboutDonateEl.textContent = "No link";
+        aboutDonateEl.textContent = "No link available";
         aboutDonateEl.setAttribute("aria-disabled", "true");
       }
     }
