@@ -316,6 +316,39 @@ body {
   text-decoration: underline;
 }
 
+.donate-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.donate-img {
+  display: block;
+  border-radius: 8px;
+}
+
+.pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
 .status {
   min-height: 20px;
   color: #047857;
