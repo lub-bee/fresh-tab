@@ -38,6 +38,7 @@ const saveLocationEl = document.getElementById("saveLocation");
 const locationStatusEl = document.getElementById("locationStatus");
 const tempUnitSelectEl = document.getElementById("tempUnitSelect");
 const timeFormatSelectEl = document.getElementById("timeFormatSelect");
+const dateFormatSelectEl = document.getElementById("dateFormatSelect");
 const saveUnitsEl = document.getElementById("saveUnits");
 const unitsStatusEl = document.getElementById("unitsStatus");
 const iconPickerModalEl = document.getElementById("iconPickerModal");
@@ -507,12 +508,14 @@ async function loadUnits() {
   const units = await getUnitsSettings();
   if (tempUnitSelectEl) tempUnitSelectEl.value = units.tempUnit;
   if (timeFormatSelectEl) timeFormatSelectEl.value = units.timeFormat;
+  if (dateFormatSelectEl) dateFormatSelectEl.value = units.dateFormat;
 }
 
 async function saveUnits() {
   const tempUnit = tempUnitSelectEl?.value || "celsius";
   const timeFormat = timeFormatSelectEl?.value || "12h";
-  await setUnitsSettings({ tempUnit, timeFormat });
+  const dateFormat = dateFormatSelectEl?.value || "ymd";
+  await setUnitsSettings({ tempUnit, timeFormat, dateFormat });
   setInlineStatus(unitsStatusEl, "Units saved.");
 }
 

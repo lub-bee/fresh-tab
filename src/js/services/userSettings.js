@@ -19,6 +19,7 @@ export const DEFAULT_LOCATION = {
 export const DEFAULT_UNITS = {
   tempUnit: "celsius",
   timeFormat: "12h",
+  dateFormat: "ymd",
 };
 
 function normalizeLocation(raw) {
@@ -40,8 +41,16 @@ function normalizeUnits(raw) {
 
   const tempUnit = raw.tempUnit === "fahrenheit" ? "fahrenheit" : "celsius";
   const timeFormat = raw.timeFormat === "24h" ? "24h" : "12h";
+  const allowedDateFormats = new Set([
+    "ymd",
+    "dmy",
+    "mdy",
+    "dmy_short",
+    "mdy_short",
+  ]);
+  const dateFormat = allowedDateFormats.has(raw.dateFormat) ? raw.dateFormat : "ymd";
 
-  return { tempUnit, timeFormat };
+  return { tempUnit, timeFormat, dateFormat };
 }
 
 export async function getLocationSettings() {

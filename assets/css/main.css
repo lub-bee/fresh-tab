@@ -226,6 +226,17 @@ body {
   align-self: center;
 }
 
+.copy-area {
+  cursor: pointer;
+  user-select: none;
+}
+
+.copy-area:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
 /* Ken Burns presets */
 @keyframes kb-ne {
   from { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }

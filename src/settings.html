@@ -140,6 +140,16 @@
                 <option value="24h">24h</option>
               </select>
             </div>
+            <div class="option-row">
+              <label for="dateFormatSelect" class="option-label">Date format</label>
+              <select id="dateFormatSelect" class="option-select">
+                <option value="ymd">YYYY-MM-DD</option>
+                <option value="dmy">DD/MM/YYYY</option>
+                <option value="mdy">MM/DD/YYYY</option>
+                <option value="dmy_short">DD MMM YYYY</option>
+                <option value="mdy_short">MMM DD, YYYY</option>
+              </select>
+            </div>
             <div class="option-actions">
               <button id="saveUnits" class="btn btn-primary" type="button">Save</button>
               <span id="unitsStatus" class="status" role="status" aria-live="polite"></span>

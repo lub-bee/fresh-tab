@@ -10,6 +10,7 @@ let cachedConfig = {
   timeZone: undefined,
   hour12: true,
   locationLabel: "AUTO TIMEZONE",
+  dateFormat: "ymd",
 };
 
 function getCartoucheElements() {
@@ -40,6 +41,16 @@ function buildFormatters(timeZone, hour12) {
       hour12,
       timeZone,
     }),
+    datePartsFormatter: new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone,
+    }),
+    monthShortFormatter: new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      timeZone,
+    }),
     weekdayFormatter: new Intl.DateTimeFormat(undefined, {
       weekday: "short",
       timeZone,
@@ -55,6 +66,57 @@ function buildFormatters(timeZone, hour12) {
       timeZoneName: "shortOffset",
     }),
   };
+}
+
+async function copyToClipboard(text) {
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement("textarea");
+    input.value = text;
+    input.setAttribute("readonly", "");
+    input.style.position = "absolute";
+    input.style.left = "-9999px";
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+  }
+}
+
+function setupClipboardActions() {
+  const { timeEl } = getCartoucheElements();
+  const timeAreaEl = document.getElementById("timeCopyArea");
+  const dateAreaEl = document.getElementById("dateCopyArea");
+
+  const copyDateTime = () => {
+    ensureFormatters();
+    const now = new Date();
+    const date = formatDateForCopy(now);
+    const time = formatTimeForCopy(now);
+    copyToClipboard(`${date} ${time}`);
+  };
+
+  const copyDateOnly = () => {
+    ensureFormatters();
+    const now = new Date();
+    copyToClipboard(formatDateForCopy(now));
+  };
+
+  timeAreaEl?.addEventListener("click", copyDateTime);
+  timeEl?.addEventListener("click", copyDateTime);
+  dateAreaEl?.addEventListener("click", copyDateOnly);
+
+  const onKey = (handler) => event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handler();
+    }
+  };
+
+  timeAreaEl?.addEventListener("keydown", onKey(copyDateTime));
+  dateAreaEl?.addEventListener("keydown", onKey(copyDateOnly));
 }
 
 function getTzOffsetLabel(date) {
@@ -97,6 +159,45 @@ function ensureFormatters() {
   ) {
     cachedFormatters = buildFormatters(cachedConfig.timeZone, cachedConfig.hour12);
   }
+}
+
+function getDateParts(date) {
+  const parts = cachedFormatters.datePartsFormatter.formatToParts(date);
+  return {
+    day: parts.find(p => p.type === "day")?.value ?? "--",
+    month: parts.find(p => p.type === "month")?.value ?? "--",
+    year: parts.find(p => p.type === "year")?.value ?? "--",
+  };
+}
+
+function formatDateForCopy(date) {
+  const { day, month, year } = getDateParts(date);
+  switch (cachedConfig.dateFormat) {
+    case "dmy":
+      return `${day}/${month}/${year}`;
+    case "mdy":
+      return `${month}/${day}/${year}`;
+    case "dmy_short": {
+      const monthShort = cachedFormatters.monthShortFormatter.format(date);
+      return `${day} ${monthShort} ${year}`;
+    }
+    case "mdy_short": {
+      const monthShort = cachedFormatters.monthShortFormatter.format(date);
+      return `${monthShort} ${day}, ${year}`;
+    }
+    case "ymd":
+    default:
+      return `${year}-${month}-${day}`;
+  }
+}
+
+function formatTimeForCopy(date) {
+  const parts = cachedFormatters.timeFormatter.formatToParts(date);
+  const hour = parts.find(p => p.type === "hour")?.value ?? "--";
+  const minute = parts.find(p => p.type === "minute")?.value ?? "--";
+  const dayPeriod = parts.find(p => p.type === "dayPeriod")?.value ?? "";
+  const time = `${hour}:${minute}`;
+  return dayPeriod ? `${time} ${dayPeriod.toUpperCase()}` : time;
 }
 
 export function updateCartouche() {
@@ -167,9 +268,11 @@ export async function initCartouche() {
     timeZone: location.mode === "city" && location.timezone ? location.timezone : undefined,
     hour12: units.timeFormat !== "24h",
     locationLabel: buildLocationLabel(location),
+    dateFormat: units.dateFormat || "ymd",
   };
 
   cachedFormatters = buildFormatters(cachedConfig.timeZone, cachedConfig.hour12);
   updateCartouche();
+  setupClipboardActions();
   setInterval(updateCartouche, 60 * 1000);
 }
