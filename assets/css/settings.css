@@ -108,17 +108,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: translateY(-4px);
-  transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.25s ease;
 }
 
 .accordion-item[open] .accordion-panel {
-  max-height: 1200px;
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,7 +184,7 @@ body {
 .list-header,
 .link-row {
   display: grid;
-  grid-template-columns: 1.2fr 2fr 1.4fr 80px;
+  grid-template-columns: 32px 1.2fr 2fr 1.6fr 38px;
   gap: 10px;
   align-items: center;
 }
@@ -219,6 +211,204 @@ body {
   padding: 10px 0;
 }
 
+.link-row.is-dragging {
+  opacity: 0.6;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.drag-handle {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  border-radius: 6px;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle:hover {
+  background: transparent;
+  color: #111827;
+}
+
+.icon-input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.icon-input-group input {
+  border: none;
+  height: 38px;
+  padding: 0 10px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.icon-picker-btn {
+  height: 38px;
+  width: 38px;
+  border: none;
+  border-left: 1px solid #d1d5db;
+  background: #f3f4f6;
+  color: #111827;
+  cursor: pointer;
+}
+
+.icon-picker-btn:hover {
+  background: #e5e7eb;
+}
+
+.link-row input.is-invalid {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.icon-input-group input.is-invalid {
+  border-color: transparent;
+  background: transparent;
+}
+
+.icon-input-group.is-invalid {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.icon-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-modal[hidden] {
+  display: none !important;
+}
+
+.icon-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+.icon-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 92vw);
+  max-height: min(78vh, 640px);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.icon-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.icon-modal-header h2 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+}
+
+.icon-modal-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.icon-modal-search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.icon-modal-hint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.icon-modal-hint a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.icon-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+  overflow: auto;
+}
+
+.icon-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.icon-card:hover {
+  border-color: #cbd5f5;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+}
+
+.icon-card i {
+  font-size: 20px;
+  color: #111827;
+}
+
+.icon-card span {
+  font-size: 11px;
+  color: #6b7280;
+  word-break: break-word;
+}
+
+.icon-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.icon-modal-note {
+  color: #6b7280;
+}
 .link-row input {
   width: 100%;
   height: 38px;
@@ -226,6 +416,11 @@ body {
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 14px;
+}
+
+.link-row .icon-input-group input {
+  border: none;
+  border-radius: 0;
 }
 
 .link-row input.is-invalid {
@@ -236,7 +431,7 @@ body {
 .row-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -254,6 +449,11 @@ body {
 .btn-ghost {
   background: #e5e7eb;
   color: #111827;
+}
+
+.btn-delete:hover {
+  background: #ef4444;
+  color: #ffffff;
 }
 
 .btn-primary {

@@ -96,6 +96,7 @@
 
           <section class="card">
             <div class="list-header">
+              <span></span>
               <span>Title</span>
               <span>URL</span>
               <span>Icon (Font Awesome)</span>
@@ -189,6 +190,27 @@
   </main>
 
   <div id="versionBadge" class="version-badge" aria-live="polite">Version --</div>
+
+  <div id="iconPickerModal" class="icon-modal" hidden role="dialog" aria-modal="true" aria-labelledby="iconPickerTitle">
+    <div class="icon-modal-backdrop" data-close></div>
+    <div class="icon-modal-card" role="document">
+      <div class="icon-modal-header">
+        <div>
+          <h2 id="iconPickerTitle">Choose an icon</h2>
+          <p>Search any free Font Awesome icon by class name.</p>
+        </div>
+        <button id="iconPickerClose" class="btn btn-ghost btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="icon-modal-search">
+        <input id="iconSearchInput" class="option-input" type="text" placeholder="Search icon class, e.g. fa-solid fa-bolt" autocomplete="off" />
+        <span class="icon-modal-hint">All free icons from Font Awesome are supported. <a href="https://fontawesome.com/search?o=r&m=free" target="_blank" rel="noreferrer">Open Font Awesome</a></span>
+      </div>
+      <div id="iconResults" class="icon-results" role="list"></div>
+      <div class="icon-modal-footer">
+        <span class="icon-modal-note">Tip: you can paste any free class (even without preview) and use it.</span>
+      </div>
+    </div>
+  </div>
 
   <script src="./js/settings.js" type="module"></script>
 </body>
